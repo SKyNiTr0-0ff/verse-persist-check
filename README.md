@@ -218,6 +218,20 @@ docs/CI.md                 GitHub Actions and pre-commit examples
 tools/                     generators for docs/RULES.md and docs/img/*.svg
 ```
 
+## Roadmap
+
+Planned next, roughly in this order. None of it is done yet.
+
+1. **Verify the rules against UEFN.** Run every `CHK` rule on a throwaway
+   island (publish v1, apply the change, record what the editor's own check
+   says) and note the outcome per rule in [docs/RULES.md](docs/RULES.md).
+2. **Parser coverage.** Follow `using` statements, the `.` single-line body
+   form and parametric types; shrink the "not analyzed" list on real projects.
+3. **Packaging.** Publish to PyPI so that CI can `pip install` a pinned
+   version, and add a Windows job to the test matrix.
+4. **Record size hints.** Estimate which collections can approach the 256 KB
+   per-player limit.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Reports of Verse syntax the parser does
