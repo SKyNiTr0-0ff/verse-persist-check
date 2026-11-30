@@ -169,6 +169,11 @@ class DefinitionTests(unittest.TestCase):
             ''')
         self.assertEqual(p.not_analyzed, [])
 
+    def test_byte_order_mark(self):
+        p = parse_sources({"x.verse": "\ufeffthing := struct<persistable>:\n    A:int = 0\n"})
+        self.assertEqual(p.types[0].name, "thing")
+        self.assertEqual(p.not_analyzed, [])
+
     def test_tabs_and_crlf(self):
         src = "thing := class<final><persistable>:\r\n\tA:int = 0\r\n\tB:int = 1\r\n"
         p = parse_sources({"x.verse": src})

@@ -64,7 +64,7 @@ def format_text(command: str, findings: List[Finding], not_analyzed: List[NotAna
         for note in f.notes:
             out.append(style.paint(f"  note: {note}", "33"))
         if not brief and f.rule.confidence == "low" and f.level != UNKNOWN:
-            out.append(style.paint("  note: low confidence, no documented rule backs this verdict", "33"))
+            out.append(style.paint("  note: low confidence (sources are silent or disagree; see docs/RULES.md)", "33"))
     if not findings:
         out.append("No findings.")
     if not_analyzed:

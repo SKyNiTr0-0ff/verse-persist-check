@@ -57,7 +57,7 @@ class _Line:
 def strip_comments(source: str) -> str:
     """Replace comments by spaces, keeping line structure and string literals."""
     s = source.replace("\r\n", "\n").replace("\r", "\n")
-    if s.startswith("﻿"):
+    if s.startswith("\ufeff"):
         s = s[1:]
     out: List[str] = []
     i, n = 0, len(s)
