@@ -45,6 +45,19 @@ def _display_prefix(root: str, override: Optional[str]) -> str:
     return rel.replace(os.sep, "/") + "/"
 
 
+def _show(path: str) -> str:
+    """A path for messages: never absolute (relative to cwd, else the base name)."""
+    if not os.path.isabs(path):
+        return path
+    try:
+        rel = os.path.relpath(path, os.getcwd())
+    except ValueError:
+        return os.path.basename(path)
+    if rel.startswith(".."):
+        return os.path.basename(path.rstrip("/\\")) or path
+    return rel.replace(os.sep, "/")
+
+
 def _use_color(choice: str, stream) -> bool:
     if choice == "always":
         return True
@@ -75,7 +88,7 @@ def _prog() -> str:
 
 def _scan(path: str) -> Schema:
     if not os.path.isdir(path):
-        raise UsageError(f"not a directory: {path}")
+        raise UsageError(f"not a directory: {_show(path)}")
     return build_schema(parse_sources(read_tree(path)))
 
 
@@ -104,7 +117,7 @@ def cmd_snapshot(args) -> int:
     nvars = len(schema.data["persistent_variables"])
     ntypes = len(schema.data["types"])
     nreach = sum(1 for t in schema.data["types"] if t.get("reachable"))
-    where = "stdout" if args.output == "-" else args.output
+    where = "stdout" if args.output == "-" else _show(args.output)
     msg = (f"{TOOL_NAME}: wrote {where}: {nvars} persistent variable(s), {ntypes} type(s) "
            f"({nreach} reachable from persistent variables)")
     if schema.not_analyzed:
@@ -123,7 +136,7 @@ def cmd_check(args) -> int:
             raise UsageError("--current-snapshot cannot be combined with --base-rev/--head-rev")
         baseline = _load_snapshot(args.snapshot)
         current = _load_snapshot(args.current_snapshot)
-        context = f"{args.snapshot} -> {args.current_snapshot}"
+        context = f"{_show(args.snapshot)} -> {_show(args.current_snapshot)}"
         prefix = args.path_prefix or ""
     else:
         if args.base_rev:
@@ -134,7 +147,7 @@ def cmd_check(args) -> int:
             if args.head_rev:
                 raise UsageError("--head-rev needs --base-rev")
             baseline = _load_snapshot(args.snapshot)
-            context = f"{args.snapshot} -> working tree"
+            context = f"{_show(args.snapshot)} -> working tree"
         if args.head_rev:
             schema = _schema_at_rev(args.path, args.head_rev)
         else:
@@ -191,19 +204,19 @@ def _load_snapshot(path: str):
         with open(path, "r", encoding="utf-8") as fh:
             text = fh.read()
     except FileNotFoundError:
-        raise UsageError(f"snapshot not found: {path} (create it with '{_prog()} snapshot' when "
+        raise UsageError(f"snapshot not found: {_show(path)} (create it with '{_prog()} snapshot' when "
                          "you publish, or use --base-rev)") from None
     except OSError as exc:
-        raise UsageError(f"cannot read {path}: {exc.strerror}") from None
+        raise UsageError(f"cannot read {_show(path)}: {exc.strerror}") from None
     try:
-        return loads(text, path)
+        return loads(text, _show(path))
     except SnapshotError as exc:
         raise UsageError(str(exc)) from None
 
 
 def _schema_at_rev(path: str, rev: str) -> Schema:
     if not os.path.isdir(path):
-        raise UsageError(f"not a directory: {path}")
+        raise UsageError(f"not a directory: {_show(path)}")
     try:
         files = read_tree_at_rev(path, rev)
     except GitError as exc:

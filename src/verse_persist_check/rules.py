@@ -49,6 +49,10 @@ EPIC_BOOK_INTRO = Source(
     "Epic Games, Book of Verse reference page",
     "https://dev.epicgames.com/documentation/en-us/fortnite/verse-language-book-of-verse-reference",
 )
+EPIC_MODULES = Source(
+    "Epic Games, Modules and Paths in Verse",
+    "https://dev.epicgames.com/documentation/en-us/uefn/modules-and-paths-in-verse",
+)
 FORUM_NOT_COMPATIBLE = Source(
     "Epic Developer Community forums, 'Verse persistable data is not backward compatible "
     "with your current published version'",
@@ -116,10 +120,13 @@ CHECK_RULES: List[Rule] = [
        (EPIC_PERSIST,), "high"),
     _r("CHK010", "persistable-type-removed", "check", BREAKING,
        "A persistable type disappeared (removed, renamed or moved to another module).",
-       "Persistable types cannot be removed once published; definitions cannot be renamed.",
-       (BOOK_EVOLUTION,), "medium",
+       "Persistable types cannot be removed once published; definitions cannot be renamed. "
+       "A folder is a Verse module, so moving a file to another folder changes the path of "
+       "the types it defines.",
+       (BOOK_EVOLUTION, EPIC_MODULES), "medium",
        "Reported as UNKNOWN when the type was not reachable from any persistent variable, "
-       "because Epic's page describes the check as running on weak_map value types."),
+       "because Epic's page describes the check as running on weak_map value types. That a "
+       "move between folders counts as a removal is the tool's inference from module paths."),
     _r("CHK011", "persistable-type-added", "check", SAFE,
        "A new persistable type was added.",
        "New persistable types can be added.",
