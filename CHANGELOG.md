@@ -18,8 +18,9 @@ First version.
 * `vpcheck snapshot`: deterministic JSON snapshot of the persistence schema
   (snapshot format version 1).
 * `vpcheck check`: compares sources, snapshots or git revisions. It classifies
-  changes as SAFE, BREAKING or UNKNOWN with 35 rules, each linked to its
-  public source and given a confidence level.
+  changes as SAFE, BREAKING or UNKNOWN with 35 rules. Each rule links to its
+  public source, or says that it reports a tool limitation, and has a
+  confidence level.
 * `vpcheck lint`: 16 pre-publication rules (one disabled by default).
 * `vpcheck rules`: lists the rules and their sources.
 * Text (colored on terminals), JSON and GitHub Actions annotation output.

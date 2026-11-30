@@ -31,6 +31,7 @@ contributions of every size are welcome.
 ```sh
 python -m venv .venv
 . .venv/bin/activate            # Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip   # editable installs need pip 21.3 or later
 python -m pip install -e .
 python -m unittest discover -s tests      # or: python -m pip install pytest && pytest
 ```
