@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="971" height="848" viewBox="0 0 971 848" role="img" aria-label="verse-persist-check">
+<rect width="971" height="848" rx="8" fill="#16181d"/>
+<circle cx="18" cy="16" r="5" fill="#ff5f57"/>
+<circle cx="34" cy="16" r="5" fill="#febc2e"/>
+<circle cx="50" cy="16" r="5" fill="#28c840"/>
+<text x="485.5" y="20" fill="#8b919a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">verse-persist-check</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve">
+<text x="16" y="61"><tspan fill="#d6d9de" font-weight="bold">$ vpcheck check examples/evolution/v2-safe --snapshot examples/evolution/published-v1.snapshot.json</tspan></text>
+<text x="16" y="79"><tspan fill="#d6d9de" font-weight="bold">verse-persist-check 0.1.0 check</tspan><tspan fill="#d6d9de">  examples/evolution/published-v1.snapshot.json -&gt; working tree</tspan></text>
+<text x="16" y="97"><tspan fill="#d6d9de" fill-opacity="0.62">Independent community tool, not affiliated with Epic Games. Rules are derived from public documentation; UEFN's own comp</tspan></text>
+<text x="16" y="115"><tspan fill="#d6d9de" fill-opacity="0.62">atibility check remains the authority.</tspan></text>
+<text x="16" y="151"><tspan fill="#facc15" font-weight="bold">UNKNOWN </tspan><tspan fill="#d6d9de">  </tspan><tspan fill="#d6d9de" font-weight="bold">CHK026</tspan><tspan fill="#d6d9de">  class-field-default-changed</tspan></text>
+<text x="16" y="169"><tspan fill="#d6d9de">  default of /Progress/player_profile.Version changed from 1 to 2</tspan></text>
+<text x="16" y="187"><tspan fill="#67e8f9">  at examples/evolution/v2-safe/Progress/player_data.verse:31</tspan></text>
+<text x="16" y="205"><tspan fill="#d6d9de" fill-opacity="0.62">  rule: Not covered by the documentation read. Saved records keep their stored values; the default is used for records t</tspan></text>
+<text x="16" y="223"><tspan fill="#d6d9de" fill-opacity="0.62">hat lack the field.</tspan></text>
+<text x="16" y="241"><tspan fill="#d6d9de" fill-opacity="0.62">  docs: https://dev.epicgames.com/documentation/en-us/fortnite/using-persistable-data-in-verse  (confidence: low)</tspan></text>
+<text x="16" y="259"><tspan fill="#4ade80" font-weight="bold">SAFE    </tspan><tspan fill="#d6d9de">  </tspan><tspan fill="#d6d9de" font-weight="bold">CHK002</tspan><tspan fill="#d6d9de">  persistent-variable-added</tspan></text>
+<text x="16" y="277"><tspan fill="#d6d9de">  persistent variable /Progress/Seasons was added: weak_map(player, /Progress/season_record)</tspan></text>
+<text x="16" y="295"><tspan fill="#67e8f9">  at examples/evolution/v2-safe/Progress/player_data.verse:51</tspan></text>
+<text x="16" y="313"><tspan fill="#d6d9de" fill-opacity="0.62">  rule: New persistent variables can be added; they start from their default values. The island-wide limit of four playe</tspan></text>
+<text x="16" y="331"><tspan fill="#d6d9de" fill-opacity="0.62">r-keyed variables still applies (CHK005).</tspan></text>
+<text x="16" y="349"><tspan fill="#d6d9de" fill-opacity="0.62">  docs: https://verselang.github.io/book/18_evolution/  (confidence: medium)</tspan></text>
+<text x="16" y="367"><tspan fill="#4ade80" font-weight="bold">SAFE    </tspan><tspan fill="#d6d9de">  </tspan><tspan fill="#d6d9de" font-weight="bold">CHK051</tspan><tspan fill="#d6d9de">  open-enum-value-added</tspan></text>
+<text x="16" y="385"><tspan fill="#d6d9de">  value Feet was added to open enum /Progress/equipment_slot</tspan></text>
+<text x="16" y="403"><tspan fill="#67e8f9">  at examples/evolution/v2-safe/Progress/player_data.verse:7</tspan></text>
+<text x="16" y="421"><tspan fill="#d6d9de" fill-opacity="0.62">  rule: An open enum can gain new values after publication.</tspan></text>
+<text x="16" y="439"><tspan fill="#d6d9de" fill-opacity="0.62">  docs: https://dev.epicgames.com/documentation/en-us/fortnite/enum-in-verse  (confidence: high)</tspan></text>
+<text x="16" y="457"><tspan fill="#4ade80" font-weight="bold">SAFE    </tspan><tspan fill="#d6d9de">  </tspan><tspan fill="#d6d9de" font-weight="bold">CHK020</tspan><tspan fill="#d6d9de">  class-field-added-with-default</tspan></text>
+<text x="16" y="475"><tspan fill="#d6d9de">  field /Progress/player_profile.Gems: int = 0 was added</tspan></text>
+<text x="16" y="493"><tspan fill="#67e8f9">  at examples/evolution/v2-safe/Progress/player_data.verse:38</tspan></text>
+<text x="16" y="511"><tspan fill="#d6d9de" fill-opacity="0.62">  rule: Classes are the only persistable type that can gain fields after publication; new fields must have default value</tspan></text>
+<text x="16" y="529"><tspan fill="#d6d9de" fill-opacity="0.62">s, which older saved data receives when loaded.</tspan></text>
+<text x="16" y="547"><tspan fill="#d6d9de" fill-opacity="0.62">  docs: https://dev.epicgames.com/documentation/en-us/fortnite/using-persistable-data-in-verse  (confidence: high)</tspan></text>
+<text x="16" y="565"><tspan fill="#4ade80" font-weight="bold">SAFE    </tspan><tspan fill="#d6d9de">  </tspan><tspan fill="#d6d9de" font-weight="bold">CHK020</tspan><tspan fill="#d6d9de">  class-field-added-with-default</tspan></text>
+<text x="16" y="583"><tspan fill="#d6d9de">  field /Progress/player_profile.Titles: []string = array{} was added</tspan></text>
+<text x="16" y="601"><tspan fill="#67e8f9">  at examples/evolution/v2-safe/Progress/player_data.verse:39</tspan></text>
+<text x="16" y="619"><tspan fill="#d6d9de" fill-opacity="0.62">  rule: Classes are the only persistable type that can gain fields after publication; new fields must have default value</tspan></text>
+<text x="16" y="637"><tspan fill="#d6d9de" fill-opacity="0.62">s, which older saved data receives when loaded.</tspan></text>
+<text x="16" y="655"><tspan fill="#d6d9de" fill-opacity="0.62">  docs: https://dev.epicgames.com/documentation/en-us/fortnite/using-persistable-data-in-verse  (confidence: high)</tspan></text>
+<text x="16" y="673"><tspan fill="#4ade80" font-weight="bold">SAFE    </tspan><tspan fill="#d6d9de">  </tspan><tspan fill="#d6d9de" font-weight="bold">CHK011</tspan><tspan fill="#d6d9de">  persistable-type-added</tspan></text>
+<text x="16" y="691"><tspan fill="#d6d9de">  new persistable class /Progress/season_record</tspan></text>
+<text x="16" y="709"><tspan fill="#67e8f9">  at examples/evolution/v2-safe/Progress/player_data.verse:42</tspan></text>
+<text x="16" y="727"><tspan fill="#d6d9de" fill-opacity="0.62">  rule: New persistable types can be added.</tspan></text>
+<text x="16" y="745"><tspan fill="#d6d9de" fill-opacity="0.62">  docs: https://verselang.github.io/book/18_evolution/  (confidence: medium)</tspan></text>
+<text x="16" y="781"><tspan fill="#d6d9de">Summary: 0 breaking, </tspan><tspan fill="#facc15" font-weight="bold">1 unknown</tspan><tspan fill="#d6d9de">, </tspan><tspan fill="#4ade80" font-weight="bold">5 safe</tspan><tspan fill="#d6d9de">.</tspan></text>
+<text x="16" y="799"><tspan fill="#d6d9de" fill-opacity="0.62">A clean result does not guarantee that UEFN will accept the update: its own check at Launch Session, Push Changes and pu</tspan></text>
+<text x="16" y="817"><tspan fill="#d6d9de" fill-opacity="0.62">blish is the authority.</tspan></text>
+<text x="16" y="835"><tspan fill="#8b919a">[exit code 0]</tspan></text>
+</g></svg>
