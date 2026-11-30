@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Command-line smoke test on the examples
+        run: |
+          vpcheck lint examples/evolution/v1
+          vpcheck check examples/evolution/v2-safe --snapshot examples/evolution/published-v1.snapshot.json
+          if vpcheck check examples/evolution/v2-breaking --snapshot examples/evolution/published-v1.snapshot.json; then
+            echo "expected exit code 1 on the breaking example"; exit 1
+          fi
+
+  generated-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: docs/RULES.md matches the rule catalogue
+        run: python tools/gen_rules_doc.py --check
+      - name: docs/img and the example snapshot match the real CLI output
+        run: |
+          python tools/render_svg.py
+          git diff --exit-code -- docs/img examples

@@ -1,0 +1,17 @@
+- id: vpcheck-check
+  name: Verse persistence compatibility (verse-persist-check)
+  description: Compare Verse persistable data with the published snapshot.
+  entry: vpcheck check
+  language: python
+  files: \.verse$
+  pass_filenames: false
+  args: [".", "--snapshot", "verse-persist.snapshot.json", "--brief"]
+
+- id: vpcheck-lint
+  name: Verse persistence lint (verse-persist-check)
+  description: Warn about persistence schema choices that cannot evolve after publishing.
+  entry: vpcheck lint
+  language: python
+  files: \.verse$
+  pass_filenames: false
+  args: [".", "--brief"]
