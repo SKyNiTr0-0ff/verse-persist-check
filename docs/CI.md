@@ -7,9 +7,8 @@ The examples below assume:
 * you committed `verse-persist.snapshot.json`, taken with
   `vpcheck snapshot Plugins/MyIsland/Content` from the sources you published.
 
-The package is not on PyPI yet. The workflows install it from its Git
-repository: replace `<repository-url>` with the URL of the repository you
-install from, and pin a tag or commit.
+The package is not on PyPI yet. The examples install it from its Git repository
+at the `v0.1.0` tag; pin a tag or a commit, as you would for any CI dependency.
 
 `vpcheck` exits with 0 when nothing is at or above the failure threshold, 1
 when something is, and 2 on input errors (missing snapshot, invalid JSON, git
@@ -37,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install verse-persist-check
-        run: python -m pip install "git+<repository-url>@v0.1.0"
+        run: python -m pip install "git+https://github.com/SKyNiTr0-0ff/verse-persist-check@v0.1.0"
       - name: Check persistence compatibility with the published version
         run: >
           vpcheck check Plugins/MyIsland/Content
@@ -104,7 +103,7 @@ installs the tool itself:
 
 ```yaml
 repos:
-  - repo: <repository-url>
+  - repo: https://github.com/SKyNiTr0-0ff/verse-persist-check
     rev: v0.1.0
     hooks:
       - id: vpcheck-check

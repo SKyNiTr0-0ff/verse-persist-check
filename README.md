@@ -45,7 +45,7 @@ has no way to see that a one-line change will lock the island out of updates.
 The package is not on PyPI yet. Install it from a clone:
 
 ```sh
-git clone <this repository> verse-persist-check
+git clone https://github.com/SKyNiTr0-0ff/verse-persist-check.git
 python -m pip install ./verse-persist-check
 ```
 

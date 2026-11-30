@@ -28,6 +28,11 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/SKyNiTr0-0ff/verse-persist-check"
+Repository = "https://github.com/SKyNiTr0-0ff/verse-persist-check"
+Issues = "https://github.com/SKyNiTr0-0ff/verse-persist-check/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 
