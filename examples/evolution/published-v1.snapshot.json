@@ -1,0 +1,145 @@
+{
+  "format": "verse-persist-check-snapshot",
+  "format_version": 1,
+  "generator": "verse-persist-check 0.1.0",
+  "comment": "Verse persistence schema snapshot. Commit it when you publish; 'vpcheck check' compares sources against it. Independent community tool, not affiliated with Epic Games.",
+  "persistent_variables": [
+    {
+      "id": "/Progress/PlaySeconds",
+      "key": "player",
+      "value": "int",
+      "file": "Progress/player_data.verse"
+    },
+    {
+      "id": "/Progress/Profiles",
+      "key": "player",
+      "value": "/Progress/player_profile",
+      "file": "Progress/player_data.verse"
+    }
+  ],
+  "types": [
+    {
+      "id": "/Progress/checkpoint",
+      "kind": "struct",
+      "persistable": true,
+      "reachable": true,
+      "specifiers": [],
+      "fields": [
+        {
+          "name": "Zone",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "name": "Offset",
+          "type": "vector3",
+          "default": "vector3{}"
+        }
+      ],
+      "file": "Progress/player_data.verse"
+    },
+    {
+      "id": "/Progress/difficulty",
+      "kind": "enum",
+      "persistable": true,
+      "reachable": true,
+      "specifiers": [
+        "closed"
+      ],
+      "open": false,
+      "values": [
+        "Casual",
+        "Normal",
+        "Heroic"
+      ],
+      "file": "Progress/player_data.verse"
+    },
+    {
+      "id": "/Progress/equipment_slot",
+      "kind": "enum",
+      "persistable": true,
+      "reachable": true,
+      "specifiers": [
+        "open"
+      ],
+      "open": true,
+      "values": [
+        "Head",
+        "Chest",
+        "Weapon"
+      ],
+      "file": "Progress/player_data.verse"
+    },
+    {
+      "id": "/Progress/inventory_item",
+      "kind": "class",
+      "persistable": true,
+      "reachable": true,
+      "specifiers": [
+        "final"
+      ],
+      "supertypes": [],
+      "fields": [
+        {
+          "name": "ItemId",
+          "type": "string",
+          "default": "\"\""
+        },
+        {
+          "name": "Count",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "name": "Slot",
+          "type": "?/Progress/equipment_slot",
+          "default": "false"
+        }
+      ],
+      "file": "Progress/player_data.verse"
+    },
+    {
+      "id": "/Progress/player_profile",
+      "kind": "class",
+      "persistable": true,
+      "reachable": true,
+      "specifiers": [
+        "final"
+      ],
+      "supertypes": [],
+      "fields": [
+        {
+          "name": "Version",
+          "type": "int",
+          "default": "1"
+        },
+        {
+          "name": "Coins",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "name": "Difficulty",
+          "type": "/Progress/difficulty",
+          "default": "difficulty.Normal"
+        },
+        {
+          "name": "LastCheckpoint",
+          "type": "/Progress/checkpoint",
+          "default": "checkpoint{}"
+        },
+        {
+          "name": "Items",
+          "type": "[]/Progress/inventory_item",
+          "default": "array{}"
+        },
+        {
+          "name": "BestTimes",
+          "type": "[string]float",
+          "default": "map{}"
+        }
+      ],
+      "file": "Progress/player_data.verse"
+    }
+  ]
+}
